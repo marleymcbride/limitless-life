@@ -852,9 +852,14 @@
     line-height: 1.4 !important;
   }
 
-  p:not(.mobile-subheadline):not(.mobile-bullet-override):not(.mobile-text-large):not(.mobile-eyebrow):not(.body-copy p) {
+  p:not(.mobile-subheadline):not(.mobile-bullet-override):not(.mobile-text-large):not(.mobile-eyebrow):not(.promo-banner-text):not(.body-copy p) {
     font-size: 1.5rem !important;
     line-height: 1.5 !important;
+  }
+
+  p.promo-banner-text {
+    font-size: 1.125rem !important;
+    line-height: 1.3 !important;
   }
 
   .mobile-text-xl {

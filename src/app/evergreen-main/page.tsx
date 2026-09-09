@@ -128,7 +128,7 @@ export default function Home() {
       <main className="flex flex-col min-h-screen" style={{ backgroundColor: '#050A0F' }}>
       {/* Top banner — above the hero/ATF */}
       <div className="w-full bg-[#940909] py-3 px-4 text-center border-b border-black/20">
-        <p className="text-white font-bold text-sm md:text-base lg:text-base tracking-wide" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
+        <p className="promo-banner-text text-white font-bold text-xs leading-tight tracking-normal md:text-base md:leading-normal md:tracking-wide lg:text-base" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
           🚨 4 FOUNDING MEMBER PLACES LEFT BEFORE PRICE DOUBLES 🚨
         </p>
       </div>
