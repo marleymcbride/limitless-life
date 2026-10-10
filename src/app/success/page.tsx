@@ -42,6 +42,10 @@ function SuccessContent() {
 
         setSessionData(data);
         setVerificationStatus('success');
+
+        // Immediately forward client to OS Onboarding Portal
+        const osOrigin = (process.env.NEXT_PUBLIC_OS_ORIGIN || 'https://os.limitless-life.co').replace(/\/$/, '');
+        window.location.href = `${osOrigin}/welcome/claim?session_id=${encodeURIComponent(sessionId)}`;
       } catch (error) {
         console.error('Session verification error:', error);
         setVerificationStatus('error');
@@ -95,6 +99,18 @@ function SuccessContent() {
         <p className="text-xl text-gray-300 mb-8">
           This is going to be good.
         </p>
+
+        {/* Onboarding Portal Link */}
+        {searchParams.get('session_id') && (
+          <div className="mb-8">
+            <a
+              href={`https://os.limitless-life.co/welcome/claim?session_id=${encodeURIComponent(searchParams.get('session_id')!)}`}
+              className="inline-flex items-center justify-center rounded-2xl bg-[#851910] hover:bg-[#94090E] px-8 py-4 text-base font-bold text-white shadow-xl transition-colors"
+            >
+              Continue to Onboarding Protocol →
+            </a>
+          </div>
+        )}
 
         {/* Email reminder */}
         <div className="border border-gray-800 rounded-lg p-6 mb-6">

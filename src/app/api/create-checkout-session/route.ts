@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
         },
       ],
       mode: checkoutMode, // Use subscription for installments, payment for full
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${(process.env.OS_BASE_URL || process.env.NEXT_PUBLIC_OS_ORIGIN || 'https://os.limitless-life.co').replace(/\/$/, '')}/welcome/claim?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/application?cancelled=true`,
       billing_address_collection: "required",
       phone_number_collection: {
