@@ -15,6 +15,7 @@ function getDb() {
       max: 1, // Single connection for serverless
       idle_timeout: 20, // Close idle connections after 20 seconds
       connect_timeout: 10, // Connection timeout
+      ssl: 'require', // Encrypt the connection (server cert is self-signed)
     });
     dbInstance = drizzle(queryClient, { schema });
   }
