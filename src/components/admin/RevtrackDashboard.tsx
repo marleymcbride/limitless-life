@@ -1,6 +1,21 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+
+export type SortColumn =
+  | 'category'
+  | 'publishedAt'
+  | 'firstEventAt'
+  | 'name'
+  | 'views'
+  | 'clicks'
+  | 'cvr'
+  | 'emails'
+  | 'sales'
+  | 'revenue'
+  | 'revenuePerView';
+
+export type SortDirection = 'asc' | 'desc';
 
 interface CampaignData {
   id: string;
@@ -70,6 +85,17 @@ function formatCvr(cvr?: number | null, views?: number, clicks?: number): string
 }
 
 /**
+ * Extract numerical CVR for comparison/sorting (-1 for null/no views)
+ */
+function getCvrValue(camp: CampaignData): number {
+  if (camp.cvr !== null && camp.cvr !== undefined) return camp.cvr;
+  if (camp.views && camp.views > 0 && camp.clicks !== undefined) {
+    return Math.round((camp.clicks / camp.views) * 100);
+  }
+  return -1;
+}
+
+/**
  * Get category badge color
  */
 function getCategoryColor(category: string): string {
@@ -88,12 +114,16 @@ function getCategoryColor(category: string): string {
 /**
  * RevtrackDashboard - Campaign revenue and performance tracking
  * Displays campaign metrics with revenue per view and CVR calculations
- * Shows color-coded categories and summary statistics
+ * Shows color-coded categories, summary statistics, and interactive sorting
  */
 export function RevtrackDashboard() {
   const [data, setData] = useState<CampaignData[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Sorting state (default: newest published first)
+  const [sortColumn, setSortColumn] = useState<SortColumn>('publishedAt');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
   const fetchData = async () => {
     setLoading(true);
@@ -119,7 +149,64 @@ export function RevtrackDashboard() {
     fetchData();
   }, []);
 
-  // Calculate summary stats
+  const handleSort = (col: SortColumn) => {
+    if (sortColumn === col) {
+      setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortColumn(col);
+      // Alphabetical columns start ascending; metric/number/date columns start descending (best/newest first)
+      if (col === 'name' || col === 'category') {
+        setSortDirection('asc');
+      } else {
+        setSortDirection('desc');
+      }
+    }
+  };
+
+  const toggleSortDirection = () => {
+    setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+  };
+
+  // Sort campaigns according to selected column and direction
+  const sortedCampaigns = useMemo(() => {
+    if (!data) return [];
+
+    return [...data].sort((a, b) => {
+      let valA: any;
+      let valB: any;
+
+      if (sortColumn === 'cvr') {
+        valA = getCvrValue(a);
+        valB = getCvrValue(b);
+        // Put campaigns with no views (-1) at the bottom in both directions
+        if (valA === -1 && valB === -1) return 0;
+        if (valA === -1) return 1;
+        if (valB === -1) return -1;
+      } else if (sortColumn === 'publishedAt' || sortColumn === 'firstEventAt') {
+        valA = a[sortColumn] ? new Date(a[sortColumn]!).getTime() : null;
+        valB = b[sortColumn] ? new Date(b[sortColumn]!).getTime() : null;
+        if (valA === null && valB === null) return 0;
+        if (valA === null) return 1;
+        if (valB === null) return -1;
+      } else {
+        valA = a[sortColumn];
+        valB = b[sortColumn];
+        if (valA === undefined || valA === null) return 1;
+        if (valB === undefined || valB === null) return -1;
+      }
+
+      if (typeof valA === 'string' && typeof valB === 'string') {
+        const cmp = valA.localeCompare(valB);
+        return sortDirection === 'asc' ? cmp : -cmp;
+      }
+
+      if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+      if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+  }, [data, sortColumn, sortDirection]);
+
+  // Calculate summary stats (over all campaigns)
   const totalViews = data?.reduce((sum, camp) => sum + camp.views, 0) || 0;
   const totalClicks = data?.reduce((sum, camp) => sum + camp.clicks, 0) || 0;
   const totalRevenue = data?.reduce((sum, camp) => sum + camp.revenue, 0) || 0;
@@ -135,13 +222,22 @@ export function RevtrackDashboard() {
           <h1 className="text-3xl font-bold text-white">Revtrack Dashboard</h1>
           <p className="text-sm text-gray-600 mt-1">Campaign revenue and performance tracking</p>
         </div>
-        <button
-          onClick={fetchData}
-          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200"
-          disabled={loading}
-        >
-          {loading ? 'Loading...' : 'Refresh Data'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={fetchData}
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200"
+            disabled={loading}
+          >
+            {loading ? 'Loading...' : 'Refresh Data'}
+          </button>
+          <button
+            onClick={toggleSortDirection}
+            title={`Current order: ${sortDirection === 'asc' ? 'Ascending (A → Z)' : 'Descending (Z → A)'}. Click to reverse.`}
+            className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200 text-sm font-medium flex items-center gap-1"
+          >
+            <span>{sortDirection === 'asc' ? 'A → Z' : 'Z → A'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Loading State */}
@@ -192,43 +288,153 @@ export function RevtrackDashboard() {
               <table className="w-full">
                 <thead className="bg-gray-900">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      CAT
+                    <th
+                      onClick={() => handleSort('category')}
+                      className="px-4 py-3 text-left text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center gap-1">
+                        <span>CAT</span>
+                        {sortColumn === 'category' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      PUBLISHED
+                    <th
+                      onClick={() => handleSort('publishedAt')}
+                      className="px-4 py-3 text-left text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center gap-1">
+                        <span>PUBLISHED</span>
+                        {sortColumn === 'publishedAt' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      FIRST EVENT
+                    <th
+                      onClick={() => handleSort('firstEventAt')}
+                      className="px-4 py-3 text-left text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center gap-1">
+                        <span>FIRST EVENT</span>
+                        {sortColumn === 'firstEventAt' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      SOURCE
+                    <th
+                      onClick={() => handleSort('name')}
+                      className="px-4 py-3 text-left text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center gap-1">
+                        <span>SOURCE</span>
+                        {sortColumn === 'name' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      VIEWS
+                    <th
+                      onClick={() => handleSort('views')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>VIEWS</span>
+                        {sortColumn === 'views' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      CLICKS
+                    <th
+                      onClick={() => handleSort('clicks')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>CLICKS</span>
+                        {sortColumn === 'clicks' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      CVR
+                    <th
+                      onClick={() => handleSort('cvr')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>CVR</span>
+                        {sortColumn === 'cvr' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      EMAILS
+                    <th
+                      onClick={() => handleSort('emails')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>EMAILS</span>
+                        {sortColumn === 'emails' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      SALES
+                    <th
+                      onClick={() => handleSort('sales')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>SALES</span>
+                        {sortColumn === 'sales' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      ($)
+                    <th
+                      onClick={() => handleSort('revenue')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>($)</span>
+                        {sortColumn === 'revenue' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
-                      $/VIEW
+                    <th
+                      onClick={() => handleSort('revenuePerView')}
+                      className="px-4 py-3 text-right text-xs font-medium text-gray-300 hover:text-white uppercase tracking-wider cursor-pointer select-none group"
+                    >
+                      <div className="flex items-center justify-end gap-1">
+                        <span>$/VIEW</span>
+                        {sortColumn === 'revenuePerView' ? (
+                          <span className="text-blue-400 font-bold">{sortDirection === 'asc' ? '↑' : '↓'}</span>
+                        ) : (
+                          <span className="text-gray-500 opacity-0 group-hover:opacity-60 text-[10px]">↕</span>
+                        )}
+                      </div>
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {data.map((campaign) => (
+                  {sortedCampaigns.map((campaign) => (
                     <tr key={campaign.id} className="hover:bg-gray-50">
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span

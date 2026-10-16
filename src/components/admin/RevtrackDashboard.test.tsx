@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { RevtrackDashboard } from './RevtrackDashboard';
 
 // Mock fetch globally
@@ -252,6 +252,75 @@ describe('RevtrackDashboard', () => {
 
     // Check CVR calculated: 12345 / 1234567 = 0.009999 -> 1%
     expect(screen.getAllByText('1%').length).toBeGreaterThan(0);
+  });
+
+  it('reorders campaigns when clicking column headers and toggles direction with the A-Z button', async () => {
+    const mockCampaigns = [
+      {
+        id: '1',
+        name: 'Alpha Video',
+        category: 'video' as const,
+        utmCampaign: 'alpha',
+        publishedAt: '2024-01-10T10:00:00Z',
+        views: 1000,
+        clicks: 50, // CVR: 5%
+        emails: 10,
+        sales: 1,
+        revenue: 100,
+        revenuePerView: 0.1,
+        cvr: 5,
+      },
+      {
+        id: '2',
+        name: 'Beta Video',
+        category: 'video' as const,
+        utmCampaign: 'beta',
+        publishedAt: '2024-01-20T10:00:00Z',
+        views: 1000,
+        clicks: 250, // CVR: 25% (highest)
+        emails: 50,
+        sales: 5,
+        revenue: 500,
+        revenuePerView: 0.5,
+        cvr: 25,
+      },
+    ];
+
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ campaigns: mockCampaigns, total: 2 }),
+    });
+
+    render(<RevtrackDashboard />);
+
+    await waitFor(() => {
+      expect(screen.queryByText('Loading campaign data...')).not.toBeInTheDocument();
+    });
+
+    // Initially sorted by publishedAt desc -> Beta Video (Jan 20) should come before Alpha Video (Jan 10)
+    let rows = screen.getAllByRole('row');
+    // rows[0] is the header, rows[1] is the first data row
+    expect(rows[1]).toHaveTextContent('Beta Video');
+    expect(rows[2]).toHaveTextContent('Alpha Video');
+
+    // Click CVR header -> should sort by CVR desc (Beta Video 25% first)
+    fireEvent.click(screen.getByText('CVR'));
+    rows = screen.getAllByRole('row');
+    expect(rows[1]).toHaveTextContent('Beta Video');
+    expect(rows[2]).toHaveTextContent('Alpha Video');
+
+    // Click CVR header again -> should reverse sort to CVR asc (Alpha Video 5% first)
+    fireEvent.click(screen.getByText('CVR'));
+    rows = screen.getAllByRole('row');
+    expect(rows[1]).toHaveTextContent('Alpha Video');
+    expect(rows[2]).toHaveTextContent('Beta Video');
+
+    // Click direction button (now showing 'A → Z') -> toggles back to desc (Beta Video first)
+    const directionButton = screen.getByText('A → Z');
+    fireEvent.click(directionButton);
+    rows = screen.getAllByRole('row');
+    expect(rows[1]).toHaveTextContent('Beta Video');
+    expect(rows[2]).toHaveTextContent('Alpha Video');
   });
 
   it('refreshes data when refresh button is clicked', async () => {
