@@ -1,4 +1,8 @@
 /**
+ * @jest-environment node
+ */
+
+/**
  * Jest tests for Revtrack API endpoint
  * Tests the actual Next.js route handler with mocked dependencies
  */
@@ -6,10 +10,29 @@
 import { GET } from './route';
 import { NextRequest } from 'next/server';
 import { fetchCampaigns } from '@/lib/airtable';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { db } from '@/lib/db';
 
 // Mock the fetchCampaigns function
 jest.mock('@/lib/airtable', () => ({
   fetchCampaigns: jest.fn(),
+  airtable: {
+    campaigns: {
+      updateMetrics: jest.fn().mockResolvedValue(undefined),
+    },
+  },
+}));
+
+// Mock admin auth
+jest.mock('@/lib/admin-auth', () => ({
+  isAdminAuthenticated: jest.fn(),
+}));
+
+// Mock db
+jest.mock('@/lib/db', () => ({
+  db: {
+    execute: jest.fn().mockResolvedValue([]),
+  },
 }));
 
 // Mock the env module
@@ -32,6 +55,10 @@ describe('GET /api/admin/revtrack', () => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
+    // Default authenticated
+    (isAdminAuthenticated as jest.Mock).mockResolvedValue(true);
+    (db.execute as jest.Mock).mockResolvedValue([]);
+
     // Create a mock NextRequest
     mockRequest = {
       headers: {
@@ -41,9 +68,8 @@ describe('GET /api/admin/revtrack', () => {
   });
 
   describe('Authentication', () => {
-    it('should return 401 when API key is missing', async () => {
-      // Mock the headers.get to return null (no API key)
-      (mockRequest.headers.get as jest.Mock).mockReturnValue(null);
+    it('should return 401 when admin is not authenticated', async () => {
+      (isAdminAuthenticated as jest.Mock).mockResolvedValue(false);
 
       const response = await GET(mockRequest);
       const data = await response.json();
@@ -52,22 +78,9 @@ describe('GET /api/admin/revtrack', () => {
       expect(data).toEqual({ error: 'Unauthorized' });
     });
 
-    it('should return 401 when API key is invalid', async () => {
-      // Mock the headers.get to return an invalid API key
-      (mockRequest.headers.get as jest.Mock).mockReturnValue('invalid-key');
+    it('should accept requests when authenticated', async () => {
+      (isAdminAuthenticated as jest.Mock).mockResolvedValue(true);
 
-      const response = await GET(mockRequest);
-      const data = await response.json();
-
-      expect(response.status).toBe(401);
-      expect(data).toEqual({ error: 'Unauthorized' });
-    });
-
-    it('should accept requests with valid API key', async () => {
-      // Mock the headers.get to return a valid API key
-      (mockRequest.headers.get as jest.Mock).mockReturnValue('test-api-key');
-
-      // Mock fetchCampaigns to return sample data
       const mockCampaigns = [
         {
           id: 'camp1',
@@ -88,11 +101,10 @@ describe('GET /api/admin/revtrack', () => {
 
   describe('Successful Response', () => {
     beforeEach(() => {
-      // Set up valid authentication for all success tests
-      (mockRequest.headers.get as jest.Mock).mockReturnValue('test-api-key');
+      (isAdminAuthenticated as jest.Mock).mockResolvedValue(true);
     });
 
-    it('should return campaigns with revenuePerView calculation', async () => {
+    it('should return campaigns with revenuePerView and cvr calculation', async () => {
       const mockCampaigns = [
         {
           id: 'camp1',
@@ -133,11 +145,13 @@ describe('GET /api/admin/revtrack', () => {
       expect(data.campaigns).toHaveLength(2);
       expect(data.total).toBe(2);
 
-      // Check first campaign revenuePerView calculation
+      // Check first campaign revenuePerView and cvr calculation
       expect(data.campaigns[0].revenuePerView).toBe(0.5);
+      expect(data.campaigns[0].cvr).toBe(10); // 100 / 1000 * 100 = 10%
 
-      // Check second campaign revenuePerView (should be 0 when views is 0)
+      // Check second campaign revenuePerView and cvr (should be 0 and null when views is 0)
       expect(data.campaigns[1].revenuePerView).toBe(0);
+      expect(data.campaigns[1].cvr).toBeNull();
     });
 
     it('should include all required fields in campaign objects', async () => {
@@ -174,6 +188,7 @@ describe('GET /api/admin/revtrack', () => {
       expect(campaign).toHaveProperty('sales');
       expect(campaign).toHaveProperty('revenue');
       expect(campaign).toHaveProperty('revenuePerView');
+      expect(campaign).toHaveProperty('cvr');
     });
 
     it('should handle campaigns with optional fields missing', async () => {
@@ -200,9 +215,10 @@ describe('GET /api/admin/revtrack', () => {
       expect(data.campaigns[0].sourceUrl).toBeUndefined();
       expect(data.campaigns[0].publishedAt).toBeUndefined();
       expect(data.campaigns[0].firstEventAt).toBeUndefined();
+      expect(data.campaigns[0].cvr).toBe(10); // 5 / 50 * 100 = 10%
     });
 
-    it('should calculate revenuePerView correctly for different values', async () => {
+    it('should calculate revenuePerView and cvr correctly for different values', async () => {
       const mockCampaigns = [
         {
           id: 'camp1',
@@ -221,8 +237,8 @@ describe('GET /api/admin/revtrack', () => {
           category: 'video' as const,
           utmCampaign: 'low-revenue',
           views: 500,
-          clicks: 50,
-          emails: 25,
+          clicks: 25,
+          emails: 10,
           sales: 2,
           revenue: 100,
         },
@@ -234,7 +250,9 @@ describe('GET /api/admin/revtrack', () => {
       const data = await response.json();
 
       expect(data.campaigns[0].revenuePerView).toBe(2.0);
+      expect(data.campaigns[0].cvr).toBe(10); // 100 / 1000 * 100 = 10%
       expect(data.campaigns[1].revenuePerView).toBe(0.2);
+      expect(data.campaigns[1].cvr).toBe(5); // 25 / 500 * 100 = 5%
     });
 
     it('should return empty array when no campaigns exist', async () => {
@@ -251,8 +269,7 @@ describe('GET /api/admin/revtrack', () => {
 
   describe('Error Handling', () => {
     beforeEach(() => {
-      // Set up valid authentication for all error tests
-      (mockRequest.headers.get as jest.Mock).mockReturnValue('test-api-key');
+      (isAdminAuthenticated as jest.Mock).mockResolvedValue(true);
     });
 
     it('should return 500 when fetchCampaigns throws an error', async () => {
@@ -281,7 +298,7 @@ describe('GET /api/admin/revtrack', () => {
 
   describe('Data Structure', () => {
     beforeEach(() => {
-      (mockRequest.headers.get as jest.Mock).mockReturnValue('test-api-key');
+      (isAdminAuthenticated as jest.Mock).mockResolvedValue(true);
     });
 
     it('should maintain campaign category types', async () => {

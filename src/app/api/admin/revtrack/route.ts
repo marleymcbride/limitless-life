@@ -22,11 +22,12 @@ interface CampaignWithMetrics {
   sales: number;
   revenue: number;
   revenuePerView: number;
+  cvr: number | null;
 }
 
 /**
  * GET /api/admin/revtrack
- * Fetch campaigns with revenue per view calculations
+ * Fetch campaigns with revenue per view and CVR calculations
  */
 export async function GET(request: NextRequest): Promise<NextResponse<{ campaigns: CampaignWithMetrics[]; total: number } | { error: string; message?: string }>> {
   if (!(await isAdminAuthenticated())) {
@@ -78,9 +79,10 @@ export async function GET(request: NextRequest): Promise<NextResponse<{ campaign
     // Update campaigns with actual database data AND sync to Airtable
     const campaignsWithMetrics: CampaignWithMetrics[] = await Promise.all(
       campaigns.map(async (campaign) => {
-        const clicks = sessionCountMap.get(campaign.utmCampaign) || 0;
-        const emails = emailCountMap.get(campaign.utmCampaign) || 0;
+        const clicks = sessionCountMap.get(campaign.utmCampaign) ?? campaign.clicks ?? 0;
+        const emails = emailCountMap.get(campaign.utmCampaign) ?? campaign.emails ?? 0;
         const views = campaign.views || 0; // YouTube views from Airtable
+        const cvr = views > 0 ? Math.round((clicks / views) * 100) : null;
 
         // Update Airtable with latest counts from database
         if (campaign.utmCampaign && (clicks > 0 || emails > 0)) {
@@ -98,6 +100,7 @@ export async function GET(request: NextRequest): Promise<NextResponse<{ campaign
           clicks,
           emails,
           revenuePerView: views > 0 ? campaign.revenue / views : 0,
+          cvr,
         };
       })
     );

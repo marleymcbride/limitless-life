@@ -16,6 +16,7 @@ interface CampaignData {
   sales: number;
   revenue: number;
   revenuePerView: number;
+  cvr?: number | null;
 }
 
 interface RevtrackResponse {
@@ -55,6 +56,20 @@ function formatDate(dateString?: string): string {
 }
 
 /**
+ * Format CVR as integer percentage or '-' if blank/no views
+ * Matches Airtable formula: IF({Views}, ROUND(({Clicks} / {Views}) * 100, 0) & "%", BLANK())
+ */
+function formatCvr(cvr?: number | null, views?: number, clicks?: number): string {
+  if (cvr !== null && cvr !== undefined) {
+    return `${cvr}%`;
+  }
+  if (views && views > 0 && clicks !== undefined) {
+    return `${Math.round((clicks / views) * 100)}%`;
+  }
+  return '-';
+}
+
+/**
  * Get category badge color
  */
 function getCategoryColor(category: string): string {
@@ -72,7 +87,7 @@ function getCategoryColor(category: string): string {
 
 /**
  * RevtrackDashboard - Campaign revenue and performance tracking
- * Displays campaign metrics with revenue per view calculations
+ * Displays campaign metrics with revenue per view and CVR calculations
  * Shows color-coded categories and summary statistics
  */
 export function RevtrackDashboard() {
@@ -106,9 +121,11 @@ export function RevtrackDashboard() {
 
   // Calculate summary stats
   const totalViews = data?.reduce((sum, camp) => sum + camp.views, 0) || 0;
+  const totalClicks = data?.reduce((sum, camp) => sum + camp.clicks, 0) || 0;
   const totalRevenue = data?.reduce((sum, camp) => sum + camp.revenue, 0) || 0;
   const totalSales = data?.reduce((sum, camp) => sum + camp.sales, 0) || 0;
   const avgRevenuePerView = totalViews > 0 ? totalRevenue / totalViews : 0;
+  const overallCvr = totalViews > 0 ? Math.round((totalClicks / totalViews) * 100) : null;
 
   return (
     <div className="space-y-6">
@@ -142,10 +159,15 @@ export function RevtrackDashboard() {
       ) : (
         <>
           {/* Summary Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
             <div className="bg-white border rounded-lg p-6 shadow-sm">
               <div className="text-sm text-gray-500 mb-1">Total Views</div>
               <div className="text-3xl font-bold text-gray-900">{formatNumber(totalViews)}</div>
+            </div>
+
+            <div className="bg-white border rounded-lg p-6 shadow-sm">
+              <div className="text-sm text-gray-500 mb-1">Overall CVR</div>
+              <div className="text-3xl font-bold text-gray-900">{overallCvr !== null ? `${overallCvr}%` : '-'}</div>
             </div>
 
             <div className="bg-white border rounded-lg p-6 shadow-sm">
@@ -187,6 +209,9 @@ export function RevtrackDashboard() {
                     </th>
                     <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
                       CLICKS
+                    </th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
+                      CVR
                     </th>
                     <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">
                       EMAILS
@@ -239,6 +264,9 @@ export function RevtrackDashboard() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
                         {formatNumber(campaign.clicks)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right font-medium">
+                        {formatCvr(campaign.cvr, campaign.views, campaign.clicks)}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
                         {formatNumber(campaign.emails)}

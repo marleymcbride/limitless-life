@@ -60,6 +60,7 @@ interface CampaignRecord {
   emails: number;
   sales: number;
   revenue: number;
+  cvr?: number | string | null;
 }
 
 export const airtable = {
@@ -295,6 +296,7 @@ export const airtable = {
           emails: record.fields.Emails || record.fields.emails || 0,
           sales: record.fields.Sales || record.fields.sales || 0,
           revenue: record.fields.Revenue || record.fields.revenue || 0,
+          cvr: record.fields.CVR !== undefined ? record.fields.CVR : (record.fields.cvr !== undefined ? record.fields.cvr : null),
         }));
       } catch (error) {
         console.error('Airtable fetch all campaigns error:', error);

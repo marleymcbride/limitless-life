@@ -33,6 +33,7 @@ describe('RevtrackDashboard', () => {
         sales: 10,
         revenue: 500,
         revenuePerView: 0.5,
+        cvr: 10,
       },
       {
         id: '2',
@@ -48,6 +49,7 @@ describe('RevtrackDashboard', () => {
         sales: 20,
         revenue: 1000,
         revenuePerView: 0.5,
+        cvr: 10,
       },
     ];
 
@@ -70,6 +72,7 @@ describe('RevtrackDashboard', () => {
     expect(screen.getByText('SOURCE')).toBeInTheDocument();
     expect(screen.getByText('VIEWS')).toBeInTheDocument();
     expect(screen.getByText('CLICKS')).toBeInTheDocument();
+    expect(screen.getByText('CVR')).toBeInTheDocument();
     expect(screen.getByText('EMAILS')).toBeInTheDocument();
     expect(screen.getByText('SALES')).toBeInTheDocument();
     expect(screen.getByText(/\(\$\)/)).toBeInTheDocument();
@@ -82,10 +85,48 @@ describe('RevtrackDashboard', () => {
     // Check summary stats
     expect(screen.getByText('Total Views')).toBeInTheDocument();
     expect(screen.getByText('3,000')).toBeInTheDocument(); // 1000 + 2000
+    expect(screen.getByText('Overall CVR')).toBeInTheDocument();
     expect(screen.getByText('Total Revenue')).toBeInTheDocument();
     expect(screen.getByText(/\$1,500/)).toBeInTheDocument(); // 500 + 1000
     expect(screen.getByText('Total Sales')).toBeInTheDocument();
     expect(screen.getByText('30')).toBeInTheDocument(); // 10 + 20
+
+    // Check CVR displays (3 instances: 2 table rows + 1 summary card)
+    const cvrElements = screen.getAllByText('10%');
+    expect(cvrElements.length).toBe(3);
+  });
+
+  it('displays "-" for CVR when campaign has 0 views', async () => {
+    const mockCampaigns = [
+      {
+        id: '1',
+        name: 'Zero Views Campaign',
+        category: 'comm' as const,
+        utmCampaign: 'zero-views',
+        views: 0,
+        clicks: 0,
+        emails: 0,
+        sales: 0,
+        revenue: 0,
+        revenuePerView: 0,
+        cvr: null,
+      },
+    ];
+
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ campaigns: mockCampaigns, total: 1 }),
+    });
+
+    render(<RevtrackDashboard />);
+
+    await waitFor(() => {
+      expect(screen.queryByText('Loading campaign data...')).not.toBeInTheDocument();
+    });
+
+    // Check that '-' is displayed for CVR
+    const dashes = screen.getAllByText('-');
+    expect(dashes.length).toBeGreaterThan(0);
   });
 
   it('displays error message on fetch failure', async () => {
@@ -208,6 +249,9 @@ describe('RevtrackDashboard', () => {
 
     // Check currency formatting
     expect(screen.getAllByText(/\$12,345\.67/).length).toBeGreaterThan(0); // revenue
+
+    // Check CVR calculated: 12345 / 1234567 = 0.009999 -> 1%
+    expect(screen.getAllByText('1%').length).toBeGreaterThan(0);
   });
 
   it('refreshes data when refresh button is clicked', async () => {
