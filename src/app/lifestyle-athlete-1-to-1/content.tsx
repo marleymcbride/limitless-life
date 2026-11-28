@@ -72,7 +72,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
         So you&apos;re here now after YEARS of trying... but practically nothing fixes your brain fog, your belly or your drinking.
       </GammaParagraph>
 
-      <div className="text-2.5xl md:text-2xl lg:text-2xl font-bold mb-6 text-gray-100 text-center" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
+      {/* <div className="text-2.5xl md:text-2xl lg:text-2xl font-bold mb-6 text-gray-100 text-center" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
         Back in 2021 this is EXACTLY where I found myself.
       </div>
 
@@ -86,7 +86,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
 
       <GammaParagraph className="-mr-8">
         And when you have high expectations for EVERYTHING you do, but your body is a miserable representation of who you see yourself as.. <span className="underline">something has to change.</span>
-      </GammaParagraph>
+      </GammaParagraph> */}
 
       <GammaDivider />
 
@@ -149,7 +149,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
         </GammaParagraph>
 
         <GammaParagraph>
-        What you actually want is to feel ELECTRIC (without smashing 5 coffees by 11am doing your best Michael J Fox impression) and be in a high-frequency energy every day without feeling a reliance to alcohol (or the Walter White).
+        What you actually want is to feel ELECTRIC (without smashing 5 coffees by 11am doing your best Michael J Fox impression) and be in a high-frequency state every day without feeling a reliance to alcohol (or the Walter White..)
       </GammaParagraph>
 
       <GammaParagraph>
@@ -177,7 +177,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
       </GammaOrderedList>
 
       <GammaParagraph>
-        This is no cookie-cutter &apos;fitness plan&apos;. We build a Lifestyle System around YOUR life.
+        There is no cookie-cutter &apos;fitness plan&apos;. We build a Lifestyle System around YOUR life.
       </GammaParagraph>
 
       {/*
@@ -209,7 +209,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
       */}
 
       <GammaParagraph className="-mb-12">
-        This system has worked for guys in banking, entrepreneurship, finance, petroleum, pretty much every high-level career you can think of.
+        The SAME system which has worked for guys in banking, entrepreneurship, finance, petroleum, pretty much every high-level career you can think of.
       </GammaParagraph>
 
       <GammaParagraph className="mb-0 mr-4 pb-0 md:-pb-0 lg:-pb-0 md:-mb-0 lg:-mb-0 lg:pb-0 md:pt-0 lg:pt-3">
@@ -305,7 +305,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
         <>
 
           <GammaParagraph>
-            The 12-week Reset on January 1st will be £1997. But if accepted this month, for BFCM you will start December 1 for just £997 (£83 per week).
+            The 12-week Reset on January 1st will be £1997. But if you apply before December 2nd you'll get in for just £997 (£83 per week).
           </GammaParagraph>
 
           <GammaParagraph className="text-center pt-2 underline">
@@ -313,7 +313,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
           </GammaParagraph>
 
           <GammaParagraph>
-            If accepted you&apos;ll get started right away. If not I&apos;ll refund your complete deposit. So there&apos;s zero risk to applying.
+            If accepted we&apos;ll get you enrolled right away. If not I&apos;ll refund your complete deposit. So there&apos;s zero risk to applying.
           </GammaParagraph>
         </>
       ) : (
@@ -340,7 +340,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
           <p >
           <li className="">
                     <Link href={`/lifestyle-athlete-1-to-1/pricing${name || email ? `?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}` : ''}`} className="text-xl md:text-1.5xl lg:text-1.5xl text-blue-400 font-bold underline hover:text-blue-300 cursor-pointer">
-            Click here to secure your place before December 1
+            Click here to secure  BFCM pricing before December 1
           </Link>
           </li>
           </p>
