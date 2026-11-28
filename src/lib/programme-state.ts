@@ -34,3 +34,8 @@ export const isProgrammeLive = cache(async (): Promise<boolean> =>
 export const isConciergeLive = cache(async (): Promise<boolean> =>
   readProgrammeFlag('programme_live_concierge')
 );
+
+/** Lifestyle Athlete 2027 Plan — is the programme live? */
+export const isLifestyleAthlete2027Live = cache(async (): Promise<boolean> =>
+  readProgrammeFlag('programme_live_la2027')
+);

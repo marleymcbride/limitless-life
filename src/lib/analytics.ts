@@ -54,6 +54,7 @@ export const LEAD_SCORING_RULES: Record<EventType, number> = {
   checkout_initiated: 20,          // Checkout initiation
   pricing_plan_selected: 25,       // Plan selected on pricing page
   concierge_deposit_paid: 50,      // Concierge deposit paid
+  la2027_deposit_paid: 50,         // Lifestyle Athlete 2027 deposit paid
 
   // Waitlist events
   waitlist_thank_you_viewed: 5,

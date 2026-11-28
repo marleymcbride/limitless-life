@@ -113,7 +113,9 @@ export async function GET(request: NextRequest) {
     };
 
     const [depositUserIds, coachingUserIds, lowerTierUserIds, allPaidUserIds] = await Promise.all([
-      usersWithEvent('concierge_deposit_paid'),
+      // Deposits from any offer (Concierge + Lifestyle Athlete 2027 Plan)
+      Promise.all([usersWithEvent('concierge_deposit_paid'), usersWithEvent('la2027_deposit_paid')])
+        .then(([a, b]) => new Set([...Array.from(a), ...Array.from(b)])),
       usersWithPaymentTier('concierge'),        // full coaching programme
       usersWithPaymentTier('course'),           // standalone course / event ticket (future)
       // Any user with a successful payment (catches manual entries like "Built Different Legacy")

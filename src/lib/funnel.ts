@@ -28,6 +28,7 @@ export const FUNNEL_STAGES: FunnelStage[] = [
   { name: 'pricing_plan_selected', description: 'Selected plan on pricing', order: 7 },
   { name: 'checkout_initiated', description: 'Initiated checkout', order: 8 },
   { name: 'concierge_deposit_paid', description: 'Paid deposit', order: 9 },
+  { name: 'la2027_deposit_paid', description: 'Paid deposit (LA 2027)', order: 9 },
   { name: 'payment_complete', description: 'Completed payment', order: 10 },
 ];
 

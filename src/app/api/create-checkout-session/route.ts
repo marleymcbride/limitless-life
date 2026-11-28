@@ -39,6 +39,7 @@ const tierPrices = {
   beta: parseInt(process.env.PRICE_LIMITLESSBETA || "99700"), // Beta cohort PIF price
   'beta-waitlist': 0, // Price is handled via Stripe Price ID
   'concierge-deposit': 0, // Price is handled via Stripe Price ID
+  'lifestyle-athlete-2027-deposit': 0, // Price is handled via Stripe Price ID
 };
 
 const tierNames = {
@@ -49,6 +50,7 @@ const tierNames = {
   beta: "Beta Cohort (Full Payment)",
   'beta-waitlist': "Beta Waitlist Deposit",
   'concierge-deposit': "Limitless Concierge Deposit",
+  'lifestyle-athlete-2027-deposit': "Lifestyle Athlete 2027 Deposit",
 };
 
 // Email validation helper
@@ -90,6 +92,14 @@ const stripePriceIds = {
     monthly: process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_MONTHLY,
     '4-month': process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_4MONTH,
     '6-month': process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_6MONTH,
+  },
+  // Lifestyle Athlete 2027 Plan — falls back to the Concierge deposit prices
+  // until dedicated STRIPE_PRICE_LA2027_DEPOSIT_* env vars are set.
+  'lifestyle-athlete-2027-deposit': {
+    '12-week': process.env.STRIPE_PRICE_LA2027_DEPOSIT_12WEEK || process.env.STRIPE_PRICE_LA2027_DEPOSIT_MONTHLY || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_MONTHLY,
+    monthly: process.env.STRIPE_PRICE_LA2027_DEPOSIT_MONTHLY || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_MONTHLY,
+    '4-month': process.env.STRIPE_PRICE_LA2027_DEPOSIT_4MONTH || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_4MONTH,
+    '6-month': process.env.STRIPE_PRICE_LA2027_DEPOSIT_6MONTH || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_6MONTH,
   },
 };
 
@@ -171,7 +181,7 @@ export async function POST(request: NextRequest) {
     const stripe = getStripe();
 
     // Determine checkout mode: subscription for recurring payments, payment for one-time
-    const checkoutMode = tier === 'concierge-deposit' || paymentPlan === 'full' ? "payment" : "subscription";
+    const checkoutMode = tier === 'concierge-deposit' || tier === 'lifestyle-athlete-2027-deposit' || paymentPlan === 'full' ? "payment" : "subscription";
 
     // Build checkout session options
     const checkoutSessionOptions: Stripe.Checkout.SessionCreateParams = {

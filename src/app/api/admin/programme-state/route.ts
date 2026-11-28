@@ -7,7 +7,7 @@ import { isAdminAuthenticated } from '@/lib/admin-auth';
 // immediately on refresh.
 export const dynamic = 'force-dynamic';
 
-const SETTING_KEYS = ['programme_live', 'programme_live_concierge'] as const;
+const SETTING_KEYS = ['programme_live', 'programme_live_concierge', 'programme_live_la2027'] as const;
 type SettingKey = (typeof SETTING_KEYS)[number];
 
 function parseKey(raw: unknown): SettingKey | null {

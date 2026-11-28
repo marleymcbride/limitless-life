@@ -39,6 +39,7 @@ const STAGES: { eventType: string; score: number }[] = [
   { eventType: 'checkout_initiated', score: 70 },
   { eventType: 'stripe_checkout_initiated', score: 70 },
   { eventType: 'concierge_deposit_paid', score: 95 },
+  { eventType: 'la2027_deposit_paid', score: 95 },
   { eventType: 'payment_complete', score: 100 },
 ];
 
@@ -89,6 +90,7 @@ function getStageLabel(eventType: string): string {
     checkout_initiated: 'Checkout Initiated',
     stripe_checkout_initiated: 'Checkout Initiated',
     concierge_deposit_paid: 'Deposit Paid',
+    la2027_deposit_paid: 'Deposit Paid (LA 2027)',
     payment_complete: 'Payment Complete',
   };
   return labels[eventType] || eventType;
@@ -187,7 +189,7 @@ export async function updateUserLeadScore(userId: string): Promise<void> {
       pricingViewed: recentEvents.some(e => e.eventType === 'pricing_view'),
       pricingPlanSelected: recentEvents.some(e => e.eventType === 'pricing_plan_selected'),
       checkoutInitiated: recentEvents.some(e => e.eventType === 'checkout_initiated' || e.eventType === 'stripe_checkout_initiated'),
-      depositPaid: recentEvents.some(e => e.eventType === 'concierge_deposit_paid'),
+      depositPaid: recentEvents.some(e => e.eventType === 'concierge_deposit_paid' || e.eventType === 'la2027_deposit_paid'),
     };
 
     await db.insert(leadAlerts).values({

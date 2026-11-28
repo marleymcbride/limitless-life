@@ -110,6 +110,7 @@ export default function PaymentsAnalytics() {
     'Premium': 'bg-purple-700',
     'Elite': 'bg-[#940909]',
     'Concierge-deposit': 'bg-yellow-700',
+    'Lifestyle-athlete-2027-deposit': 'bg-yellow-700',
     'Unknown': 'bg-gray-600',
   };
 

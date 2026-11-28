@@ -10,6 +10,24 @@ import { updateUserLeadScore } from '@/lib/scoring';
 import { gbpMinorToUsdCents } from '@/lib/fx';
 
 /**
+ * Deposit offers that bypass the Access/Plus/Premium/Elite tier logic.
+ * Keyed by Stripe metadata.tier (create-checkout-session capitalises the tier key).
+ */
+type DepositTier = 'Concierge-deposit' | 'Lifestyle-athlete-2027-deposit';
+const DEPOSIT_OFFERS: Record<DepositTier, { label: string; eventType: string; n8nWebhookUrl: string }> = {
+  'Concierge-deposit': {
+    label: 'Concierge',
+    eventType: 'concierge_deposit_paid',
+    n8nWebhookUrl: 'https://n8n.marleymcbride.co/webhook/limitless-concierge-deposit',
+  },
+  'Lifestyle-athlete-2027-deposit': {
+    label: 'Lifestyle Athlete 2027',
+    eventType: 'la2027_deposit_paid',
+    n8nWebhookUrl: 'https://n8n.marleymcbride.co/webhook/lifestyle-athlete-2027-deposit',
+  },
+};
+
+/**
  * POST /api/webhooks/stripe
  * Handle Stripe webhook events with signature verification
  *
@@ -85,9 +103,11 @@ export async function POST(request: NextRequest) {
 
         const metadata = session.metadata || {};
 
-        // INTERCEPT: Concierge-deposit — separate from Access/Plus/Premium/Elite tier logic
-        if (metadata.tier === 'Concierge-deposit') {
-          console.log('[STRIPE WEBHOOK] Processing Concierge deposit...');
+        // INTERCEPT: deposit offers — separate from Access/Plus/Premium/Elite tier logic
+        const depositTier = metadata.tier as DepositTier | undefined;
+        const depositOffer = depositTier && Object.prototype.hasOwnProperty.call(DEPOSIT_OFFERS, depositTier) ? DEPOSIT_OFFERS[depositTier] : undefined;
+        if (depositTier && depositOffer) {
+          console.log(`[STRIPE WEBHOOK] Processing ${depositOffer.label} deposit...`);
 
           const email = metadata.email || session.customer_details?.email || '';
           const customerName = metadata.customerName || session.customer_details?.name || '';
@@ -96,7 +116,7 @@ export async function POST(request: NextRequest) {
           const lastName = customerName.split(' ').slice(1).join(' ') || '';
 
           if (!email) {
-            console.error('[STRIPE WEBHOOK] No email for Concierge deposit');
+            console.error(`[STRIPE WEBHOOK] No email for ${depositOffer.label} deposit`);
             break;
           }
 
@@ -133,7 +153,7 @@ export async function POST(request: NextRequest) {
             amount: usdCents,
             amountGbp: gbpPence,
             currency: 'USD',
-            tier: 'Concierge-deposit',
+            tier: depositTier,
             paymentPlan,
             status: 'succeeded',
           });
@@ -144,7 +164,7 @@ export async function POST(request: NextRequest) {
             id: crypto.randomUUID(),
             sessionId: metadata.sessionId || crypto.randomUUID(),
             userId,
-            eventType: 'concierge_deposit_paid',
+            eventType: depositOffer.eventType,
             eventData: {
               paymentPlan,
               amount: session.amount_total,
@@ -168,7 +188,7 @@ export async function POST(request: NextRequest) {
           );
 
           // STEP 5: Fire n8n webhook (fire-and-forget)
-          fetch('https://n8n.marleymcbride.co/webhook/limitless-concierge-deposit', {
+          fetch(depositOffer.n8nWebhookUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -183,7 +203,7 @@ export async function POST(request: NextRequest) {
               depositDate: new Date().toISOString().split('T')[0],
             }),
           }).catch(error => {
-            console.error('[n8n] Concierge deposit webhook failed:', error);
+            console.error(`[n8n] ${depositOffer.label} deposit webhook failed:`, error);
           });
 
           // Return early — do not fall through to existing tier logic

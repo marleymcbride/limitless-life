@@ -10,6 +10,7 @@ import { isAdminAuthenticated } from '@/lib/admin-auth';
 const STAGE_PRIORITY: Record<string, number> = {
   'payment_complete': 100,
   'concierge_deposit_paid': 90,
+  'la2027_deposit_paid': 90,
   'checkout_initiated': 80,
   'pricing_plan_selected': 70,
   'pricing_view': 60,
@@ -24,6 +25,7 @@ const STAGE_PRIORITY: Record<string, number> = {
 const STAGE_LABELS: Record<string, string> = {
   'payment_complete': 'Paid',
   'concierge_deposit_paid': 'Deposit Paid',
+  'la2027_deposit_paid': 'Deposit Paid (LA 2027)',
   'checkout_initiated': 'Checkout',
   'pricing_plan_selected': 'Plan Selected',
   'pricing_view': 'Pricing Viewed',

@@ -40,6 +40,7 @@ const stageLabel = (event: string | null) => {
   if (event === 'email_submit') return 'Submitted email';
   if (event === 'vsl_start') return 'Started VSL';
   if (event === 'concierge_deposit_paid') return 'Paid deposit';
+  if (event === 'la2027_deposit_paid') return 'Paid deposit (LA 2027)';
   if (event === 'payment_complete') return 'Paid in full';
   return event;
 };
@@ -79,6 +80,8 @@ export default function AdminDashboard() {
   const [programmeExpanded, setProgrammeExpanded] = useState(false);
   const [conciergeLive, setConciergeLive] = useState<boolean | null>(null);
   const [conciergeSaving, setConciergeSaving] = useState(false);
+  const [la2027Live, setLa2027Live] = useState<boolean | null>(null);
+  const [la2027Saving, setLa2027Saving] = useState(false);
 
   useEffect(() => { fetchStats(); }, []);
 
@@ -94,6 +97,12 @@ export default function AdminDashboard() {
       .then(res => res.json())
       .then(data => {
         if (typeof data.live === 'boolean') setConciergeLive(data.live);
+      })
+      .catch(() => {});
+    fetch('/api/admin/programme-state?key=programme_live_la2027')
+      .then(res => res.json())
+      .then(data => {
+        if (typeof data.live === 'boolean') setLa2027Live(data.live);
       })
       .catch(() => {});
   }, []);
@@ -135,6 +144,26 @@ export default function AdminDashboard() {
       alert('Failed to update concierge state. Please try again.');
     } finally {
       setConciergeSaving(false);
+    }
+  };
+
+  const toggleLa2027Live = async () => {
+    if (la2027Live === null || la2027Saving) return;
+    const next = !la2027Live;
+    setLa2027Saving(true);
+    try {
+      const res = await fetch('/api/admin/programme-state', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ live: next, key: 'programme_live_la2027' }),
+      });
+      if (!res.ok) throw new Error('Failed to save');
+      setLa2027Live(next);
+    } catch (err) {
+      console.error('[programme-state] Lifestyle Athlete 2027 toggle failed:', err);
+      alert('Failed to update Lifestyle Athlete 2027 state. Please try again.');
+    } finally {
+      setLa2027Saving(false);
     }
   };
 
@@ -263,11 +292,19 @@ export default function AdminDashboard() {
                       }`}
                       title="Limitless Concierge"
                     />
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full ${
+                        la2027Live === null ? 'bg-gray-500' : la2027Live ? 'bg-green-500' : 'bg-red-500'
+                      }`}
+                      title="Lifestyle Athlete 2027 Plan"
+                    />
                   </span>
                   <span className="text-gray-600 text-xs">
                     {programmeLive === null ? '…' : programmeLive ? 'LIVE' : 'OFF'}
                     {' · '}
                     {conciergeLive === null ? '…' : conciergeLive ? 'LIVE' : 'OFF'}
+                    {' · '}
+                    {la2027Live === null ? '…' : la2027Live ? 'LIVE' : 'OFF'}
                   </span>
                 </div>
                 <svg
@@ -337,6 +374,37 @@ export default function AdminDashboard() {
                         : conciergeLive === null
                         ? '...'
                         : conciergeLive
+                        ? 'LIVE — click to turn off'
+                        : 'OFF — click to go live'}
+                    </button>
+                  </div>
+
+                  {/* Lifestyle Athlete 2027 Plan */}
+                  <div className="flex items-center justify-between px-5 py-4">
+                    <div>
+                      <p className="text-white text-sm font-semibold">Lifestyle Athlete 2027 Plan</p>
+                      <p className="text-gray-600 text-xs mt-0.5">
+                        {la2027Live === null
+                          ? 'Loading...'
+                          : la2027Live
+                          ? '2027 Plan is live — the offer doc shows the deposit CTA.'
+                          : '2027 Plan is off — the offer doc shows a closed notice.'}
+                      </p>
+                    </div>
+                    <button
+                      onClick={toggleLa2027Live}
+                      disabled={la2027Live === null || la2027Saving}
+                      className={`px-4 py-2 rounded-lg text-sm font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                        la2027Live
+                          ? 'bg-green-600 hover:bg-green-700 text-white'
+                          : 'bg-[#940909] hover:bg-[#7b0707] text-white'
+                      }`}
+                    >
+                      {la2027Saving
+                        ? 'Saving...'
+                        : la2027Live === null
+                        ? '...'
+                        : la2027Live
                         ? 'LIVE — click to turn off'
                         : 'OFF — click to go live'}
                     </button>

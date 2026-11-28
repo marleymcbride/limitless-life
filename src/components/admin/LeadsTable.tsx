@@ -289,7 +289,7 @@ export function LeadsTable() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     <span className={`px-2 py-1 rounded text-xs font-medium ${
-                      lead.funnelStage === 'payment_complete' || lead.funnelStage === 'concierge_deposit_paid'
+                      lead.funnelStage === 'payment_complete' || lead.funnelStage === 'concierge_deposit_paid' || lead.funnelStage === 'la2027_deposit_paid'
                         ? 'bg-green-100 text-green-800'
                         : lead.funnelStage === 'checkout_initiated' || lead.funnelStage === 'pricing_plan_selected'
                         ? 'bg-yellow-100 text-yellow-800'

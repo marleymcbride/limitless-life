@@ -91,7 +91,7 @@ export const payments = pgTable('payments', {
   amount: integer('amount'),
   amountGbp: integer('amount_gbp'), // Original GBP minor units (pence) before USD conversion
   currency: text('currency'),
-  tier: text('tier').$type<'Course' | 'LL' | 'LL+WA' | 'LHC' | 'Concierge-deposit'>(), // Which tier they purchased
+  tier: text('tier').$type<'Course' | 'LL' | 'LL+WA' | 'LHC' | 'Concierge-deposit' | 'Lifestyle-athlete-2027-deposit'>(), // Which tier they purchased
   paymentPlan: text('payment_plan'), // 'monthly' | '4-month' | '6-month'
   status: text('status'),
   paymentDate: timestamp('payment_date'),
