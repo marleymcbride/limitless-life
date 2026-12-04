@@ -17,10 +17,10 @@ export function GammaHeader({ authorName, authorAvatar, lastUpdated, className }
           className="w-11 h-11 rounded-full object-cover mt-0 md:mt-0 lg:mt-0"
         />
       )}
-      <div className="flex items-center gap-2" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
-        <div className="text-base font-bold md:font-normal lg:font-normal" style={{ color: '#E1E5E8' }}>{authorName}</div>
-        <div style={{ color: '#E1E5E8' }} className="text-base">
-          · Last updated <time>{lastUpdated}</time>
+      <div className="flex flex-wrap items-center justify-center gap-x-2 text-center" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
+        <div className="text-base font-bold md:font-normal lg:font-normal whitespace-nowrap" style={{ color: '#E1E5E8' }}>{authorName}</div>
+        <div style={{ color: '#E1E5E8' }} className="text-base whitespace-nowrap">
+          <span className="hidden md:inline">· </span>Last updated <time>{lastUpdated}</time>
         </div>
       </div>
     </div>

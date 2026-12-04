@@ -93,10 +93,9 @@ const stripePriceIds = {
     '4-month': process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_4MONTH,
     '6-month': process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_6MONTH,
   },
-  // Lifestyle Athlete 2027 Plan — falls back to the Concierge deposit prices
-  // until dedicated STRIPE_PRICE_LA2027_DEPOSIT_* env vars are set.
+  // Lifestyle Athlete 2027 Plan. Only the 12-week plan is sold (4/6-month are UI-disabled).
   'lifestyle-athlete-2027-deposit': {
-    '12-week': process.env.STRIPE_PRICE_LA2027_DEPOSIT_12WEEK || process.env.STRIPE_PRICE_LA2027_DEPOSIT_MONTHLY || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_MONTHLY,
+    '12-week': process.env.STRIPE_TLA_2027_REFUNDABLE_DEPOSIT,
     monthly: process.env.STRIPE_PRICE_LA2027_DEPOSIT_MONTHLY || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_MONTHLY,
     '4-month': process.env.STRIPE_PRICE_LA2027_DEPOSIT_4MONTH || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_4MONTH,
     '6-month': process.env.STRIPE_PRICE_LA2027_DEPOSIT_6MONTH || process.env.STRIPE_PRICE_CONCIERGE_DEPOSIT_6MONTH,
