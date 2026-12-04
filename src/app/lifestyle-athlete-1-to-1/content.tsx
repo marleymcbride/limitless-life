@@ -25,7 +25,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
       </div>
 
       <GammaParagraph>
-        Over 12 weeks you will clear your brain fog, become indifferent to alcohol, and lose up to 10kg of fat, by reversing your metabolic decline and low energy, whilst training only 2 days per week.
+        Over 12 weeks we'll work 1-on-1 together to help you clear your brain fog, become indifferent to alcohol, and lose up to 10kg of fat, by reversing your metabolic decline and low energy, whilst training only 2 days per week.
       </GammaParagraph>
 
       <GammaDivider />
