@@ -177,7 +177,7 @@ function PricingContent() {
     >
       <div className="w-full py-3 px-4 text-center bg-[#940909]">
         <div className="text-white text-lg md:text-lg lg:text-lg font-semibold">
-          🚨 There are 2 spots remaining for BFCM starting December 1
+          🚨 3 spots remaining for early bird discount - starting January
         </div>
       </div>
 
@@ -280,7 +280,7 @@ function PricingContent() {
                   <div className="pt-2 space-y-1">
                     <div className="text-xl md:text-lg lg:text-lg font-bold text-white tracking-tight">Applied offers</div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-400 text-xs md:text-sm lg:text-sm">Black Friday discount</span>
+                      <span className="text-gray-400 text-xs md:text-sm lg:text-sm">Early bird discount</span>
                       <span className="text-gray-400 text-xs md:text-sm lg:text-sm">50% discount</span>
                     </div>
                   </div>

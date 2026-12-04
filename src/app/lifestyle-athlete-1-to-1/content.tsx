@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {
   GammaParagraph,
   GammaMiniHeading,
+  GammaList,
   GammaOrderedList,
   GammaDivider,
 } from '@/components/gamma-article';
@@ -65,7 +66,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
 
       <GammaParagraph>
         
-        but as you know they never work.. and don&apos;t get me started on the &quot;supplement scam land&quot;.
+        But they NEVER work (and don&apos;t get me started on the &quot;supplement scam land&quot;)...
       </GammaParagraph>
 
       <GammaParagraph>
@@ -91,12 +92,18 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
       <GammaDivider />
 
       <div className="text-3xl mx-0 -ml-4 -mr-4 md:text-3xl lg:text-3xl font-bold mt-10 mb-6 text-gray-100 text-center leading-normal md:leading-snug lg:leading-snug" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
-        HERE&apos;S WHY NOTHING&apos;S WORKED...
+        WHY NOTHING&apos;S WORKED
       </div>
 
-      <GammaParagraph>
-        After years of following outdated advice like fasting, cutting food and spending 4-6 days in the gym - the outcome is: a slow metabolism, wrecked hormones, and a bad relationship with stimulants and booze.
+      <GammaParagraph className="">
+        You&apos;ve spent YEARS following outdated advice like fasting, cutting food and spending 4-6 days in the gym. The outcome?
       </GammaParagraph>
+
+      <GammaList className="-mt-2">
+        <li>A slow metabolism</li>
+        <li>Wrecked hormones</li>
+        <li>And a bad relationship with stimulants and booze.</li>
+      </GammaList>
 
       <GammaParagraph>
         You&apos;re left STILL with the brain fog. STILL reliant on alcohol. And despite YEARS of working on your body... you STILL don&apos;t feel comfortable with your top off! What&apos;s that about?!
@@ -153,7 +160,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
       </GammaParagraph>
 
       <GammaParagraph>
-      Because the guy who walks into a room with infectious energy. A presence. An aura. For me there is NO better feeling as a man.
+      The guy who walks into a room with infectious energy. A presence. An aura. For me there is NO better feeling as a man.
       </GammaParagraph>
 
       <GammaDivider />
@@ -209,7 +216,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
       */}
 
       <GammaParagraph className="-mb-12">
-        The SAME system which has worked for guys in banking, entrepreneurship, finance, petroleum, pretty much every high-level career you can think of.
+        This SAME system which has worked for guys in banking, entrepreneurship, finance, petroleum, pretty much every high-level career you can think of.
       </GammaParagraph>
 
       <GammaParagraph className="mb-0 mr-4 pb-0 md:-pb-0 lg:-pb-0 md:-mb-0 lg:-mb-0 lg:pb-0 md:pt-0 lg:pt-3">
@@ -305,7 +312,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
         <>
 
           <GammaParagraph>
-            The 12-week Reset on January 1st will be £1997. But if you apply before December 2nd you'll get in for just £997 (£83 per week).
+            The 12-week Reset starts in January and launches at £1,997. But there are just <span style={{ position: "relative", display: "inline-block" }}>3<span aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%", width: "0.8em", height: "2px", backgroundColor: "currentColor", display: "block", transform: "translate(-50%, -50%) rotate(60deg)" }} /></span> 2 early-bird spots remaining to get in for <strong>just £997 (£83 per week).</strong>
           </GammaParagraph>
 
           <GammaParagraph className="text-center pt-2 underline">
@@ -313,7 +320,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
           </GammaParagraph>
 
           <GammaParagraph>
-            If accepted we&apos;ll get you enrolled right away. If not I&apos;ll refund your complete deposit. So there&apos;s zero risk to applying.
+            If accepted we&apos;ll get you enrolled. If not I&apos;ll refund your complete deposit. So there&apos;s zero risk to applying.
           </GammaParagraph>
         </>
       ) : (
@@ -340,7 +347,7 @@ export default function IntakeDocContent({ name = '', email = '', live = true }:
           <p >
           <li className="">
                     <Link href={`/lifestyle-athlete-1-to-1/pricing${name || email ? `?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}` : ''}`} className="text-xl md:text-1.5xl lg:text-1.5xl text-blue-400 font-bold underline hover:text-blue-300 cursor-pointer">
-            Click here to secure  BFCM pricing before December 1
+            Click here to secure your early bird spot
           </Link>
           </li>
           </p>

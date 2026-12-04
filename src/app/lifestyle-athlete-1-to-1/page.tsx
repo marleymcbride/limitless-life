@@ -64,13 +64,14 @@ export default async function LifestyleAthlete2027Plan({ searchParams }: Props) 
             </div>
           )}
           <div
-            className="font-bold text-white mb-2 text-[1.9rem] -mr-4 -ml-2 md:text-[2.25rem] lg:text-[2.25rem]"
+            className="font-bold text-white mb-2 text-[1.9rem] -mr-4 -ml-2 md:text-[2.25rem] lg:text-[2.25rem] text-balance"
           >
-            {live
-              ? name
-                ? `${name}, your Lifestyle Athlete 2027 Reset`
-                : 'The Lifestyle Athlete 12-Week Reset'
-              : 'The Lifestyle Athlete 12-Week Reset'}
+            {live && name ? (
+              <>
+                <div>{name},</div>
+                <div>your Lifestyle Athlete 12-Week Reset</div>
+              </>
+            ) : 'The Lifestyle Athlete 12-Week Reset'}
           </div>
           <div className="w-1/6 mx-auto border-b border-gray-300"></div>
         </div>

@@ -129,7 +129,7 @@ export default function Home() {
       {/* Top banner — above the hero/ATF */}
       <div className="w-full bg-[#940909] py-3 px-4 text-center border-b border-black/20">
         <p className="promo-banner-text text-white font-bold text-xs leading-tight tracking-normal md:text-base md:leading-normal md:tracking-wide lg:text-base" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
-          🚨 4 BFCM PLACES LEFT BEFORE PRICE DOUBLES 🚨
+          🚨 3 SPOTS REMAINING FOR EARLY BIRD DISCOUNT 🚨
         </p>
       </div>
       {/* Preload critical testimonial images */}
