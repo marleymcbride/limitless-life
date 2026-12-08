@@ -218,9 +218,9 @@ export default function BetaAccessPage() {
               <div
                 className={`absolute inset-0 rounded-lg shadow-[0_0_20px_rgba(255,255,255,0.018984375),0_0_40px_rgba(255,255,255,0.0094921875),0_0_65px_rgba(255,255,255,0.0050625),0_0_120px_rgba(255,255,255,0.002),0_0_20px_rgba(148,9,9,0.0825),0_0_40px_rgba(148,9,9,0.04125),0_0_65px_rgba(148,9,9,0.022),0_0_120px_rgba(148,9,9,0.008)] pointer-events-none vsl-border-glow transition-opacity duration-300 ${showPauseOverlay ? 'opacity-0' : 'opacity-100'}`}
               ></div>
-              {/* TODO: videoId="a6751ee5-c1d3-4006-9776-7d1a9ced040c" */}
+              {/* TODO: videoId="bea70122-10bf-4e47-ba81-7ef2d4acd88a" */}
               <VSLPlayer
-                videoId="a6751ee5-c1d3-4006-9776-7d1a9ced040c"
+                videoId="bea70122-10bf-4e47-ba81-7ef2d4acd88a"
                 libraryId="505300"
                 autoplay={true}
                 muted={true}

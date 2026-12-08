@@ -131,7 +131,7 @@ export default function LifestyleAthleteSalesPage() {
       {/* Top banner — above the hero/ATF */}
       <div className="w-full bg-[#940909] py-3 px-4 text-center border-b border-black/20">
         <p className="promo-banner-text text-white font-bold text-xs leading-tight tracking-normal md:text-base md:leading-normal md:tracking-wide lg:text-base" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}>
-          🚨 4 BFCM PLACES LEFT BEFORE PRICE DOUBLES 🚨
+          🚨 ONLY 2 EARLY-BIRD SPOTS LEFT FOR JANUARY 🚨
         </p>
       </div>
       {/* Preload critical testimonial images */}
@@ -181,21 +181,21 @@ export default function LifestyleAthleteSalesPage() {
             {/* Desktop Eyebrow (hidden on mobile) */}
             <div className="hidden sm:flex flex-col items-center justify-center mb-6 mt-1 max-w-2xl mx-auto">
               <p className="px-0 text-xl text-center text-gray-300 md:text-lg lg:text-xl max-w-2xl">
-                For the man who has EVERYTHING in life, except the energy to enjoy it... here&apos;s how to:
+                For the man who&apos;s successful on paper, but secretly feels tired, anxious and stuck in a low frequency... here&apos;s how to:
               </p>
             </div>
 
             {/* Mobile Eyebrow (visible only on mobile) */}
             <p className="block sm:hidden px-0 mx-auto text-center text-gray-300 mobile-eyebrow w-full" style={{ marginTop: "3.6px", marginBottom: "14.4px" }}>
-              For the man who has EVERYTHING in life, except the energy to enjoy it... here&apos;s how to:
+              For the man who&apos;s successful on paper, but secretly feels tired, anxious and stuck in a low frequency... here&apos;s how to:
             </p>
 
             {/* Mobile Headlines (visible only on mobile) */}
             <h1
-              className="mobile-headline block px-1 mx-auto mt-4 mb-6 w-full font-bold text-center text-white sm:hidden capitalize -ml-0 -mr-0 text-[2.7rem] px-5"
+              className="mobile-headline block px-1 mx-auto mt-4 mb-6 w-full font-bold text-center text-white sm:hidden capitalize -ml-0 -mr-0 text-[2.2rem] px-5"
               style={{ lineHeight: "1.125" }}
             >
-              Get 3 more hours of pure energy every day
+              Clear your brain fog, become indifferent to alcohol &amp; lose up to 10kg of fat
             </h1>
             <div className="md:hidden lg:hidden block text-white text-center mb-0 mt-0 sm:mt-0 max-w-full mx-auto px-0 pb-8">
             <div
@@ -209,7 +209,7 @@ export default function LifestyleAthleteSalesPage() {
             <p
               className="mobile-subheadline block mx-auto mb-4 font-light text-center text-gray-300 sm:hidden px-0 text-[1.33rem] leading-[1.28] w-[95%]"
             >
-             The concierge health experience to fix the root issues of your health, body and mind using The Lifestyle Athlete™ protocol, so you can become the <strong>high energy man</strong> your family deserves.
+             A 12-week 1-on-1 reset this January to fix the root issues of your metabolism, hormones and energy, so you can become the <strong>high energy man</strong> your family deserves.
             </p>
 
             {/* Mobile Subheadline old - RIGHT AFTER HEADLINE (visible only on mobile)
@@ -229,8 +229,11 @@ export default function LifestyleAthleteSalesPage() {
             <h1
               className="hidden font-sans md:-mx-4 lg:-mx-4 font-bold sm:block text-5xl sm:text-5xl md:text-4xl  lg:text-5xl text-white text-center mb-0 mt-0 sm:mt-0 capitalize tracking-normal leading-[0]"
             >
-            Get 3 more hours of pure energy every day (training only 2 days a week)
+            Clear Your Brain Fog, Become Indifferent To Alcohol &amp; Lose Up To 10kg Of Fat
             </h1>
+            <p className="hidden sm:block font-sans font-bold text-white text-center text-3xl lg:text-4xl mt-5 capitalize">
+            (Training Only 2 Days A Week)
+            </p>
             <div className="hidden sm:block text-white text-center mb-0 mt-0 sm:mt-0 max-w-full mx-auto px-0">
             
             {/* Spacer div to push subtitle down
@@ -251,7 +254,7 @@ export default function LifestyleAthleteSalesPage() {
             <p
               className="hidden mb-4 py-4 text-xl text-center text-gray-300 sm:block sm:text-xl md:text-lg lg:text-2xl max-w-full"
               >
-              The concierge health experience to fix your health, body and mind using The Lifestyle Athlete™ protocol, so you can become the <strong>high energy man</strong> your family deserves.
+              A 12-week 1-on-1 reset this January to fix the root issues of your metabolism, hormones and energy, so you can become the <strong>high energy man</strong> your family deserves.
             </p>
             </div>
           </div>
@@ -267,9 +270,9 @@ export default function LifestyleAthleteSalesPage() {
             }
           >
             <div className="relative">
-              {/* TODO: videoId="a6751ee5-c1d3-4006-9776-7d1a9ced040c" */}
+              {/* TODO: videoId="bea70122-10bf-4e47-ba81-7ef2d4acd88a" */}
               <VSLPlayer
-                videoId="a6751ee5-c1d3-4006-9776-7d1a9ced040c"
+                videoId="bea70122-10bf-4e47-ba81-7ef2d4acd88a"
                 libraryId="505300"
                 isEvergreen={true}
                 autoplay={true}
