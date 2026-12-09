@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { queueWebhook } from '@/lib/webhookQueue';
 
-const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL || 'https://n8n.marleymcbride.co';
+const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL || 'https://n8n.marleymcbride.com';
 
 function getCorsHeaders(origin: string | null): HeadersInit {
   // Allow requests from same origin and development

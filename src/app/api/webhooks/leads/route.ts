@@ -67,8 +67,8 @@ function verifyRequest(req: NextRequest): boolean {
  */
 async function forwardToN8n(email: string, source: string, timestamp: string) {
   const webhookMap: Record<string, string> = {
-    '3weeks-email-capture': 'https://n8n.marleymcbride.co/webhook/3weeks-email-capture',
-    'work-with-me-3weeks': 'https://n8n.marleymcbride.co/webhook/antistack-workwithme-leads',
+    '3weeks-email-capture': 'https://n8n.marleymcbride.com/webhook/3weeks-email-capture',
+    'work-with-me-3weeks': 'https://n8n.marleymcbride.com/webhook/antistack-workwithme-leads',
   };
 
   const webhookUrl = webhookMap[source];

@@ -18,12 +18,12 @@ const DEPOSIT_OFFERS: Record<DepositTier, { label: string; eventType: string; n8
   'Concierge-deposit': {
     label: 'Concierge',
     eventType: 'concierge_deposit_paid',
-    n8nWebhookUrl: 'https://n8n.marleymcbride.co/webhook/limitless-concierge-deposit',
+    n8nWebhookUrl: 'https://n8n.marleymcbride.com/webhook/limitless-concierge-deposit',
   },
   'Lifestyle-athlete-2027-deposit': {
     label: 'Lifestyle Athlete 2027',
     eventType: 'la2027_deposit_paid',
-    n8nWebhookUrl: 'https://n8n.marleymcbride.co/webhook/lifestyle-athlete-2027-deposit',
+    n8nWebhookUrl: 'https://n8n.marleymcbride.com/webhook/lifestyle-athlete-2027-deposit',
   },
 };
 

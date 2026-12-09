@@ -10,7 +10,7 @@ interface N8NWebhookPayload {
 // Base URL for n8n webhooks (from environment variable or default)
 const N8N_WEBHOOK_BASE_URL = process.env.N8N_WEBHOOK_BASE_URL ||
   process.env.N8N_WEBHOOK_URL ||
-  "https://n8n.marleymcbride.co";
+  "https://n8n.marleymcbride.com";
 
 /**
  * Send webhook to n8n (via queue for reliability)
@@ -76,8 +76,8 @@ async function sendDirectWebhook(
 
 /**
  * Sync payment data to Airtable via n8n
- * Workflow: https://n8n.marleymcbride.co/workflow/EGtmK61e7Cx5Ze7v
- * Webhook: https://n8n.marleymcbride.co/webhook/payment-complete-test
+ * Workflow: https://n8n.marleymcbride.com/workflow/EGtmK61e7Cx5Ze7v
+ * Webhook: https://n8n.marleymcbride.com/webhook/payment-complete-test
  *
  * This is a direct webhook call (fire-and-forget) that syncs:
  * - Leads table (create/update)
@@ -103,8 +103,8 @@ export async function syncPaymentToAirtable(paymentData: {
 
 /**
  * Alert hot lead to Airtable via n8n
- * Workflow: https://n8n.marleymcbride.co/workflow/JwmunGjOnlynIaks
- * Webhook: https://n8n.marleymcbride.co/webhook/hot-lead
+ * Workflow: https://n8n.marleymcbride.com/workflow/JwmunGjOnlynIaks
+ * Webhook: https://n8n.marleymcbride.com/webhook/hot-lead
  *
  * This creates a record in the HotLeads table for immediate sales follow-up
  */

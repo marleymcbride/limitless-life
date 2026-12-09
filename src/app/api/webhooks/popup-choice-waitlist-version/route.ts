@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import { waitlistSignups } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 
-const N8N_WAITLIST_WEBHOOK_URL = process.env.N8N_WAITLIST_WEBHOOK_URL || 'https://n8n.marleymcbride.co/webhook/waitlist-sync';
+const N8N_WAITLIST_WEBHOOK_URL = process.env.N8N_WAITLIST_WEBHOOK_URL || 'https://n8n.marleymcbride.com/webhook/waitlist-sync';
 
 function getCorsHeaders(origin: string | null): HeadersInit {
   // Allow requests from same origin and development
