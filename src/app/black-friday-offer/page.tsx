@@ -228,7 +228,7 @@ export default function BlackFridayOffer() {
           {/* CTA Button */}
           <div className="text-center">
             <a
-              href="mailto:marley@marleymcbride.co?subject=I'm%20in%20-%20Limitless%20BFO&body=I'm%20in%20for%20the%20Limitless%20Protocol%20Black%20Friday%20Founding%20Cohort"
+              href="mailto:marley@marleymcbride.com?subject=I'm%20in%20-%20Limitless%20BFO&body=I'm%20in%20for%20the%20Limitless%20Protocol%20Black%20Friday%20Founding%20Cohort"
               className="font-bold !text-white transition-none duration-0 focus:outline-none bg-[#940909] hover:bg-[#7b0707] py-3 px-12 text-lg rounded-md inline-block relative z-30"
             >
               EMAIL "I'M IN" TO SECURE YOUR SPOT
@@ -244,7 +244,7 @@ export default function BlackFridayOffer() {
                 I will send you a custom video within 24 hours. First call December 9th.
               </p>
               <p className="text-gray-600 mb-4">
-                If you have any questions email me marley@marleymcbride.co
+                If you have any questions email me marley@marleymcbride.com
               </p>
               <p className="text-gray-600">
                 Black Friday pricing expires December 2nd, 2025 at 11:59pm EST
@@ -398,7 +398,7 @@ export default function BlackFridayOffer() {
 
           <div className="text-center">
             <a
-              href="mailto:marley@marleymcbride.co?subject=I'm%20in%20-%20Limitless%20BFO&body=I'm%20in%20for%20the%20Limitless%20Protocol%20Black%20Friday%20Founding%20Cohort"
+              href="mailto:marley@marleymcbride.com?subject=I'm%20in%20-%20Limitless%20BFO&body=I'm%20in%20for%20the%20Limitless%20Protocol%20Black%20Friday%20Founding%20Cohort"
               className="font-bold !text-white transition-none duration-0 focus:outline-none bg-[#940909] hover:bg-[#7b0707] py-3 px-12 text-lg rounded-md inline-block relative z-30"
             >
               EMAIL "I'M IN" TO SECURE YOUR SPOT

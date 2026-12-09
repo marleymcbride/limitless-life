@@ -27,6 +27,8 @@ function verifyRequest(req: NextRequest): boolean {
     'https://www.3weeks.co',
     'https://marleymcbride.co',
     'https://www.marleymcbride.co',
+    'https://marleymcbride.com',
+    'https://www.marleymcbride.com',
     'http://localhost:3000',
   ];
 
